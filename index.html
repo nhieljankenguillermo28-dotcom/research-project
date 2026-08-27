@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acadtrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Acadtrack</h2>
+            <p>Academic Tracking System</p>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" onclick="showSection('dashboard')">Dashboard</a>
+            <a href="#" class="nav-link" onclick="showSection('add-student')">Add Student</a>
+            <a href="#" class="nav-link" onclick="showSection('grades')">Input Grades</a>
+            <a href="#" class="nav-link" onclick="showSection('pathways')">Pathways</a>
+            <a href="#" class="nav-link" onclick="showSection('view-log')">View Logs</a>
+        </nav>
+        <div class="pathway-filter">
+            <h3>Filter by Pathway</h3>
+            <a href="#" class="pathway-link" onclick="filterPathway('all')">All Students</a>
+            <a href="#" class="pathway-link" onclick="filterPathway('medscie')">Medical Science</a>
+            <a href="#" class="pathway-link" onclick="filterPathway('css')">CSS</a>
+            <a href="#" class="pathway-link" onclick="filterPathway('programming')">Programming</a>
+            <a href="#" class="pathway-link" onclick="filterPathway('engineering')">Engineering</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <header>
+            <h1 id="page-title">Dashboard</h1>
+            <div class="user-info">
+                <span>Adviser</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Medical Science</h3>
+                    <p id="medScieCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>CSS</h3>
+                    <p id="cssCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Programming</h3>
+                    <p id="progCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Engineering</h3>
+                    <p id="engCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Guardian Views</h3>
+                    <p id="viewCount">0</p>
+                </div>
+            </div>
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div id="activityLog" class="activity-list">
+                    <p class="no-data">No activity yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD STUDENT -->
+        <div id="add-student" class="section" style="display:none;">
+            <div class="form-card">
+                <h2>Add New Student (Grade 11)</h2>
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="studentName" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>LRN</label>
+                            <input type="text" id="studentLRN" placeholder="Enter LRN" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Section</label>
+                            <select id="studentSection" required>
+                                <option value="">Select Section</option>
+                                <option value="11-A">11-A</option>
+                                <option value="11-B">11-B</option>
+                                <option value="11-C">11-C</option>
+                                <option value="11-D">11-D</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pathway</label>
+                            <select id="studentPathway" required>
+                                <option value="">Select Pathway</option>
+                                <option value="medscie">Medical Science</option>
+                                <option value="css">CSS (Computer Systems Service)</option>
+                                <option value="programming">Programming</option>
+                                <option value="engineering">Engineering</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Guardian Name</label>
+                            <input type="text" id="guardianName" placeholder="Enter guardian name">
+                        </div>
+                        <div class="form-group">
+                            <label>Guardian Email</label>
+                            <input type="email" id="guardianEmail" placeholder="Enter guardian email">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Add Student</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- INPUT GRADES -->
+        <div id="grades" class="section" style="display:none;">
+            <div class="form-card">
+                <h2>Input Grades</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Student</label>
+                        <select id="gradeStudent" required>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="gradeInputs" style="display:none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quiz</label>
+                            <input type="number" id="quiz" min="0" max="100" placeholder="0-100">
+                        </div>
+                        <div class="form-group">
+                            <label>Assignment</label>
+                            <input type="number" id="assignment" min="0" max="100" placeholder="0-100">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Project</label>
+                            <input type="number" id="project" min="0" max="100" placeholder="0-100">
+                        </div>
+                        <div class="form-group">
+                            <label>Exam</label>
+                            <input type="number" id="exam" min="0" max="100" placeholder="0-100">
+                        </div>
+                    </div>
+                    <button type="button" class="btn" onclick="saveGrades()">Save Grades</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PATHWAYS VIEW -->
+        <div id="pathways" class="section" style="display:none;">
+            <div class="pathway-cards">
+                <div class="pathway-card medscie">
+                    <h3>Medical Science</h3>
+                    <div id="medscieList" class="student-list"></div>
+                </div>
+                <div class="pathway-card css">
+                    <h3>CSS</h3>
+                    <div id="cssList" class="student-list"></div>
+                </div>
+                <div class="pathway-card programming">
+                    <h3>Programming</h3>
+                    <div id="programmingList" class="student-list"></div>
+                </div>
+                <div class="pathway-card engineering">
+                    <h3>Engineering</h3>
+                    <div id="engineeringList" class="student-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW LOGS -->
+        <div id="view-log" class="section" style="display:none;">
+            <div class="form-card">
+                <h2>Guardian View Logs</h2>
+                <p class="info-text">Track who viewed student grades remotely.</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Guardian Access Code</label>
+                        <input type="text" id="guardianCode" placeholder="Enter student LRN as access code">
+                    </div>
+                    <button type="button" class="btn" onclick="guardianView()">View Grades</button>
+                </div>
+                <div id="viewHistory" style="margin-top:20px;">
+                    <h3>View History</h3>
+                    <div id="viewLogList" class="log-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT GRADES MODAL -->
+        <div id="gradesModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modalStudentName">Student Grades</h2>
+                <div id="modalGrades"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
