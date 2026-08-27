@@ -7,6 +7,35 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-logo">
+                <h1>Acadtrack</h1>
+                <p>Academic Tracking System</p>
+            </div>
+            <div class="login-card">
+                <h2>Welcome to Acadtrack</h2>
+                <p class="login-desc">View student grades and academic progress</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUser" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn-login">Login as Adviser</button>
+                </form>
+                <div class="divider"><span>or</span></div>
+                <button class="btn-guest" onclick="startViewing()">Start Viewing Grades</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP (hidden until login) -->
+    <div id="mainApp" class="main-app" style="display:none;">
     <div class="sidebar">
         <div class="logo">
             <h2>Acadtrack</h2>
@@ -212,6 +241,7 @@
                 <div id="modalGrades"></div>
             </div>
         </div>
+    </div>
     </div>
 
     <script src="script.js"></script>
