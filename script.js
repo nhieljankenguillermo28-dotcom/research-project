@@ -274,14 +274,227 @@ function updateStats() {
 // Initialize
 loadData();
 updateStats();
+updateParentStats();
+populateParentStudentDropdown();
 
 // Home and Dashboard functions
-function enterDashboard() {
+function enterDashboard(type) {
     document.getElementById('homePage').style.display = 'none';
-    document.getElementById('mainApp').style.display = 'flex';
+    if (type === 'teacher') {
+        document.getElementById('mainApp').style.display = 'flex';
+    } else {
+        document.getElementById('parentApp').style.display = 'flex';
+    }
 }
 
 function goHome() {
     document.getElementById('mainApp').style.display = 'none';
+    document.getElementById('parentApp').style.display = 'none';
     document.getElementById('homePage').style.display = 'flex';
+}
+
+// Parent Dashboard Functions
+function showParentSection(sectionId) {
+    document.querySelectorAll('#parentApp .section').forEach(s => s.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+    document.querySelectorAll('#parentApp .nav-link').forEach(l => l.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const titles = {
+        'parent-dashboard': 'Parent Dashboard',
+        'parent-grades': 'View Grades',
+        'parent-pathways': 'Pathways'
+    };
+    document.getElementById('parent-page-title').textContent = titles[sectionId];
+
+    if (sectionId === 'parent-pathways') displayParentPathways();
+    if (sectionId === 'parent-dashboard') updateParentStats();
+}
+
+function updateParentStats() {
+    document.getElementById('parentTotalStudents').textContent = students.length;
+    document.getElementById('parentMedScieCount').textContent = students.filter(s => s.pathway === 'medscie').length;
+    document.getElementById('parentCssCount').textContent = students.filter(s => s.pathway === 'css').length;
+    document.getElementById('parentProgCount').textContent = students.filter(s => s.pathway === 'programming').length;
+    document.getElementById('parentEngCount').textContent = students.filter(s => s.pathway === 'engineering').length;
+}
+
+function populateParentStudentDropdown() {
+    const select = document.getElementById('parentGradeStudent');
+    if (select) {
+        select.innerHTML = '<option value="">Select Student</option>';
+        students.forEach(s => {
+            select.innerHTML += `<option value="${s.id}">${s.name} - ${s.lrn}</option>`;
+        });
+    }
+}
+
+function parentViewGrades() {
+    const studentId = document.getElementById('parentGradeStudent').value;
+    if (!studentId) {
+        alert('Please select a student!');
+        return;
+    }
+
+    const student = students.find(s => s.id == studentId);
+    if (!student) return;
+
+    const grades = student.grades;
+    const average = ((grades.quiz + grades.assignment + grades.project + grades.exam) / 4).toFixed(1);
+
+    document.getElementById('parentGradesDisplay').innerHTML = `
+        <div class="parent-grade-card">
+            <h3>${student.name}</h3>
+            <div class="parent-grade-row">
+                <span>LRN</span>
+                <span>${student.lrn}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Section</span>
+                <span>${student.section}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Pathway</span>
+                <span>${student.pathway.toUpperCase()}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Quiz</span>
+                <span>${grades.quiz}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Assignment</span>
+                <span>${grades.assignment}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Project</span>
+                <span>${grades.project}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Exam</span>
+                <span>${grades.exam}</span>
+            </div>
+            <div class="average-grade">
+                <h4>Average</h4>
+                <p>${average}</p>
+            </div>
+        </div>
+    `;
+}
+
+function parentSearchStudent() {
+    const lrn = document.getElementById('parentSearchLRN').value.trim();
+    if (!lrn) {
+        alert('Please enter an LRN!');
+        return;
+    }
+
+    const student = students.find(s => s.lrn === lrn);
+    if (!student) {
+        document.getElementById('parentSearchResult').innerHTML = '<p class="no-data">Student not found.</p>';
+        return;
+    }
+
+    const grades = student.grades;
+    const average = ((grades.quiz + grades.assignment + grades.project + grades.exam) / 4).toFixed(1);
+
+    document.getElementById('parentSearchResult').innerHTML = `
+        <div class="parent-search-result">
+            <h3>${student.name}</h3>
+            <div class="parent-grade-row">
+                <span>LRN</span>
+                <span>${student.lrn}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Section</span>
+                <span>${student.section}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Pathway</span>
+                <span>${student.pathway.toUpperCase()}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Quiz</span>
+                <span>${grades.quiz}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Assignment</span>
+                <span>${grades.assignment}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Project</span>
+                <span>${grades.project}</span>
+            </div>
+            <div class="parent-grade-row">
+                <span>Exam</span>
+                <span>${grades.exam}</span>
+            </div>
+            <div class="average-grade">
+                <h4>Average</h4>
+                <p>${average}</p>
+            </div>
+        </div>
+    `;
+}
+
+function displayParentPathways() {
+    const pathways = ['medscie', 'css', 'programming', 'engineering'];
+    pathways.forEach(p => {
+        const list = document.getElementById('parent' + p.charAt(0).toUpperCase() + p.slice(1) + 'List');
+        const filtered = students.filter(s => s.pathway === p);
+        if (list) {
+            list.innerHTML = filtered.length > 0
+                ? filtered.map(s => `
+                    <div class="student-item" onclick="parentViewStudentGrades(${s.id})">
+                        <span class="name">${s.name}</span>
+                        <span class="section">${s.section}</span>
+                    </div>
+                `).join('')
+                : '<p class="no-data">No students</p>';
+        }
+    });
+}
+
+function parentViewStudentGrades(studentId) {
+    const student = students.find(s => s.id === studentId);
+    if (!student) return;
+
+    const grades = student.grades;
+    const average = ((grades.quiz + grades.assignment + grades.project + grades.exam) / 4).toFixed(1);
+
+    document.getElementById('modalStudentName').textContent = student.name + ' - Grades';
+    document.getElementById('modalGrades').innerHTML = `
+        <div class="grade-row">
+            <span class="grade-label">LRN</span>
+            <span class="grade-value">${student.lrn}</span>
+        </div>
+        <div class="grade-row">
+            <span class="grade-label">Section</span>
+            <span class="grade-value">${student.section}</span>
+        </div>
+        <div class="grade-row">
+            <span class="grade-label">Pathway</span>
+            <span class="grade-value">${student.pathway.toUpperCase()}</span>
+        </div>
+        <div class="grade-row">
+            <span class="grade-label">Quiz</span>
+            <span class="grade-value">${grades.quiz}</span>
+        </div>
+        <div class="grade-row">
+            <span class="grade-label">Assignment</span>
+            <span class="grade-value">${grades.assignment}</span>
+        </div>
+        <div class="grade-row">
+            <span class="grade-label">Project</span>
+            <span class="grade-value">${grades.project}</span>
+        </div>
+        <div class="grade-row">
+            <span class="grade-label">Exam</span>
+            <span class="grade-value">${grades.exam}</span>
+        </div>
+        <div class="average-grade">
+            <h4>Average</h4>
+            <p>${average}</p>
+        </div>
+    `;
+    document.getElementById('gradesModal').style.display = 'flex';
 }

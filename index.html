@@ -17,7 +17,8 @@
                 <h1>Cabiao Senior High School</h1>
                 <h2>Acadtrack</h2>
                 <p class="home-desc">Academic Tracking System for Grade 11 Students</p>
-                <button class="btn-enter" onclick="enterDashboard()">Enter Teacher Dashboard</button>
+                <button class="btn-enter" onclick="enterDashboard('teacher')">Enter Teacher Dashboard</button>
+                <button class="btn-parent" onclick="enterDashboard('parent')">Parent Dashboard</button>
             </div>
         </div>
     </div>
@@ -229,6 +230,107 @@
                 <span class="close" onclick="closeModal()">&times;</span>
                 <h2 id="modalStudentName">Student Grades</h2>
                 <div id="modalGrades"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- PARENT APP (hidden until button click) -->
+    <div id="parentApp" class="main-app" style="display:none;">
+    <div class="sidebar parent-sidebar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo" class="sidebar-logo">
+            <h2>Cabiao SHS</h2>
+            <p>Parent View</p>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" onclick="showParentSection('parent-dashboard')">Dashboard</a>
+            <a href="#" class="nav-link" onclick="showParentSection('parent-grades')">View Grades</a>
+            <a href="#" class="nav-link" onclick="showParentSection('parent-pathways')">Pathways</a>
+        </nav>
+        <button class="btn-back" onclick="goHome()">Back to Home</button>
+    </div>
+
+    <div class="main">
+        <header>
+            <h1 id="parent-page-title">Parent Dashboard</h1>
+            <div class="user-info parent-info">
+                <span>Parent</span>
+            </div>
+        </header>
+
+        <!-- PARENT DASHBOARD -->
+        <div id="parent-dashboard" class="section">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="parentTotalStudents">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Medical Science</h3>
+                    <p id="parentMedScieCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>CSS</h3>
+                    <p id="parentCssCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Programming</h3>
+                    <p id="parentProgCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Engineering</h3>
+                    <p id="parentEngCount">0</p>
+                </div>
+            </div>
+            <div class="form-card">
+                <h2>Search Student by LRN</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="parentSearchLRN" placeholder="Enter student LRN">
+                    </div>
+                    <button type="button" class="btn" onclick="parentSearchStudent()">Search</button>
+                </div>
+                <div id="parentSearchResult"></div>
+            </div>
+        </div>
+
+        <!-- PARENT VIEW GRADES -->
+        <div id="parent-grades" class="section" style="display:none;">
+            <div class="form-card">
+                <h2>View Student Grades</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Student</label>
+                        <select id="parentGradeStudent" required>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn" onclick="parentViewGrades()">View Grades</button>
+                </div>
+                <div id="parentGradesDisplay" style="margin-top:20px;"></div>
+            </div>
+        </div>
+
+        <!-- PARENT PATHWAYS -->
+        <div id="parent-pathways" class="section" style="display:none;">
+            <div class="pathway-cards">
+                <div class="pathway-card medscie">
+                    <h3>Medical Science</h3>
+                    <div id="parentMedscieList" class="student-list"></div>
+                </div>
+                <div class="pathway-card css">
+                    <h3>CSS</h3>
+                    <div id="parentCssList" class="student-list"></div>
+                </div>
+                <div class="pathway-card programming">
+                    <h3>Programming</h3>
+                    <div id="parentProgrammingList" class="student-list"></div>
+                </div>
+                <div class="pathway-card engineering">
+                    <h3>Engineering</h3>
+                    <div id="parentEngineeringList" class="student-list"></div>
+                </div>
             </div>
         </div>
     </div>
