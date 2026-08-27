@@ -275,27 +275,13 @@ function updateStats() {
 loadData();
 updateStats();
 
-// Login functions
-document.getElementById('loginForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const user = document.getElementById('loginUser').value;
-    const pass = document.getElementById('loginPass').value;
-
-    if (user === 'admin' && pass === 'admin') {
-        document.getElementById('loginPage').style.display = 'none';
-        document.getElementById('mainApp').style.display = 'flex';
-        document.querySelector('.user-info span').textContent = 'Adviser';
-    } else {
-        alert('Invalid credentials! Use admin/admin');
-    }
-});
-
-function startViewing() {
-    document.getElementById('loginPage').style.display = 'none';
+// Home and Dashboard functions
+function enterDashboard() {
+    document.getElementById('homePage').style.display = 'none';
     document.getElementById('mainApp').style.display = 'flex';
-    document.querySelector('.user-info span').textContent = 'Guest';
+}
 
-    // Hide admin-only sections
-    document.querySelector('a[onclick="showSection(\'add-student\')"]').style.display = 'none';
-    document.querySelector('a[onclick="showSection(\'grades\')"]').style.display = 'none';
+function goHome() {
+    document.getElementById('mainApp').style.display = 'none';
+    document.getElementById('homePage').style.display = 'flex';
 }

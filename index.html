@@ -3,43 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acadtrack</title>
+    <title>Cabiao Senior High School Acadtrack</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- LOGIN PAGE -->
-    <div id="loginPage" class="login-page">
-        <div class="login-container">
-            <div class="login-logo">
-                <h1>Acadtrack</h1>
-                <p>Academic Tracking System</p>
+    <!-- HOME PAGE -->
+    <div id="homePage" class="home-page">
+        <div class="home-content">
+            <div class="home-left">
+                <img src="logo.png" alt="School Logo" class="school-logo">
             </div>
-            <div class="login-card">
-                <h2>Welcome to Acadtrack</h2>
-                <p class="login-desc">View student grades and academic progress</p>
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label>Username</label>
-                        <input type="text" id="loginUser" placeholder="Enter username">
-                    </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="loginPass" placeholder="Enter password">
-                    </div>
-                    <button type="submit" class="btn-login">Login as Adviser</button>
-                </form>
-                <div class="divider"><span>or</span></div>
-                <button class="btn-guest" onclick="startViewing()">Start Viewing Grades</button>
+            <div class="home-right">
+                <h1>Cabiao Senior High School</h1>
+                <h2>Acadtrack</h2>
+                <p class="home-desc">Academic Tracking System for Grade 11 Students</p>
+                <button class="btn-enter" onclick="enterDashboard()">Enter Teacher Dashboard</button>
             </div>
         </div>
     </div>
 
-    <!-- MAIN APP (hidden until login) -->
+    <!-- MAIN APP (hidden until button click) -->
     <div id="mainApp" class="main-app" style="display:none;">
     <div class="sidebar">
         <div class="logo">
-            <h2>Acadtrack</h2>
-            <p>Academic Tracking System</p>
+            <img src="logo.png" alt="Logo" class="sidebar-logo">
+            <h2>Cabiao SHS</h2>
+            <p>Acadtrack</p>
         </div>
         <nav>
             <a href="#" class="nav-link active" onclick="showSection('dashboard')">Dashboard</a>
@@ -56,13 +45,14 @@
             <a href="#" class="pathway-link" onclick="filterPathway('programming')">Programming</a>
             <a href="#" class="pathway-link" onclick="filterPathway('engineering')">Engineering</a>
         </div>
+        <button class="btn-back" onclick="goHome()">Back to Home</button>
     </div>
 
     <div class="main">
         <header>
             <h1 id="page-title">Dashboard</h1>
             <div class="user-info">
-                <span>Adviser</span>
+                <span>Teacher</span>
             </div>
         </header>
 
